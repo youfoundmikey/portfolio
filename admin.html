@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Mikey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- ══ LOGIN SCREEN ══ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">MIKEY</div>
+    <p class="login-sub">Admin Access</p>
+    <form id="loginForm">
+      <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="current-password" />
+      <button type="submit">Enter</button>
+      <p class="login-hint" id="loginErr"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ══ ADMIN SHELL ══ -->
+<div class="admin-shell hidden" id="adminShell">
+
+  <header class="admin-header">
+    <div class="ah-left">
+      <span class="ah-logo">MIKEY</span>
+      <span class="ah-tag">Admin Panel</span>
+    </div>
+    <div class="ah-right">
+      <a href="/" class="ah-btn ah-outline">← Back to Site</a>
+      <button class="ah-btn" id="saveAllBtn">Save All Changes</button>
+      <button class="ah-btn ah-ghost" id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+
+    <!-- Sidebar tabs -->
+    <nav class="admin-nav">
+      <button class="an-tab active" data-tab="profile">Profile</button>
+      <button class="an-tab" data-tab="music">Music</button>
+      <button class="an-tab" data-tab="design">Design</button>
+      <button class="an-tab" data-tab="fits">Style / Fits</button>
+      <button class="an-tab" data-tab="inspo">Inspo Board</button>
+    </nav>
+
+    <!-- Tab content -->
+    <main class="admin-content">
+
+      <!-- PROFILE TAB -->
+      <section class="tab-panel active" id="tab-profile">
+        <h2 class="tab-title">Profile Photo</h2>
+        <div class="photo-upload-area" id="photoDropZone">
+          <div class="photo-preview" id="photoPreview">
+            <span id="photoPlaceholder">Drop photo here or click to upload</span>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" hidden />
+          <button class="upload-btn" onclick="document.getElementById('photoInput').click()">Choose Photo</button>
+          <p class="upload-hint">Recommended: portrait crop, minimum 400×500px</p>
+        </div>
+      </section>
+
+      <!-- MUSIC TAB -->
+      <section class="tab-panel" id="tab-music">
+        <div class="music-admin-layout">
+
+          <!-- LEFT: Track Library -->
+          <div class="ma-col">
+            <div class="tab-section-header">
+              <h2 class="tab-title">Track Library</h2>
+              <button class="small-btn" id="addTrackBtn">+ Add Track</button>
+            </div>
+            <div class="track-library" id="trackLibrary"></div>
+          </div>
+
+          <!-- RIGHT: Playlists & Albums -->
+          <div class="ma-col">
+            <div class="tab-section-header">
+              <h2 class="tab-title">Playlists</h2>
+              <button class="small-btn" id="addPlaylistBtn">+ New Playlist</button>
+            </div>
+            <div id="playlistAdmin"></div>
+
+            <div class="tab-section-header" style="margin-top:2rem;">
+              <h2 class="tab-title">Albums</h2>
+              <button class="small-btn" id="addAlbumBtn">+ New Album</button>
+            </div>
+            <div id="albumAdmin"></div>
+
+            <div class="tab-section-header" style="margin-top:2rem;">
+              <h2 class="tab-title">Toolkit Tags</h2>
+            </div>
+            <div class="tools-admin" id="toolsAdmin">
+              <input type="text" id="toolInput" placeholder="Add a tool (e.g. Ableton)" />
+              <button class="small-btn" id="addToolBtn">Add</button>
+              <div class="tool-chips" id="toolChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Track Modal -->
+        <div class="modal" id="trackModal">
+          <div class="modal-box">
+            <h3>Add / Edit Track</h3>
+            <input type="hidden" id="trackId" />
+            <label>Title<input type="text" id="trackTitle" placeholder="Track name" /></label>
+            <label>Genre / Style<input type="text" id="trackGenre" placeholder="Lo-fi / Ambient" /></label>
+            <label>Year<input type="text" id="trackYear" placeholder="2024" /></label>
+            <label>Accent Color<input type="color" id="trackColor" value="#FFB5C8" /></label>
+            <label>Audio File
+              <div class="file-drop" id="trackFileDrop">
+                <span id="trackFileLabel">Drop .mp3 / .wav here or click</span>
+                <input type="file" id="trackFileInput" accept="audio/*" hidden />
+              </div>
+            </label>
+            <div class="modal-actions">
+              <button class="small-btn" id="saveTrackBtn">Save Track</button>
+              <button class="small-btn ghost" id="cancelTrackBtn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESIGN TAB -->
+      <section class="tab-panel" id="tab-design">
+        <h2 class="tab-title">Design Gallery</h2>
+        <p class="tab-desc">Drag to reorder. Click a card to edit its label and image.</p>
+        <div class="design-admin-grid" id="designAdminGrid"></div>
+        <button class="small-btn" id="addDesignBtn" style="margin-top:1rem;">+ Add Item</button>
+      </section>
+
+      <!-- FITS TAB -->
+      <section class="tab-panel" id="tab-fits">
+        <h2 class="tab-title">Style & Fits</h2>
+        <p class="tab-desc">Upload outfit photos. Drag to reorder.</p>
+        <div class="fits-admin-grid" id="fitsAdminGrid"></div>
+        <button class="small-btn" id="addFitBtn" style="margin-top:1rem;">+ Add Fit</button>
+      </section>
+
+      <!-- INSPO TAB -->
+      <section class="tab-panel" id="tab-inspo">
+        <h2 class="tab-title">Inspo Board</h2>
+        <p class="tab-desc">Add, edit or remove pins. Each pin has a category, color, emoji and caption.</p>
+        <div class="inspo-admin-list" id="inspoAdminList"></div>
+        <button class="small-btn" id="addPinBtn" style="margin-top:1rem;">+ Add Pin</button>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="save-toast" id="saveToast">✓ Changes saved!</div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ══ MENUBAR ══ -->
+  <nav class="menubar">
+    <div class="menubar-left">
+      <div class="menubar-dot">
+        <span></span><span></span><span></span>
+      </div>
+      <button class="menubar-contact" id="contactBtn">CONTACT</button>
+    </div>
+    <div class="menubar-right">
+      <a href="#" class="mbar-icon" title="YouTube" data-section="links">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="#" class="mbar-icon" title="Spotify">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      </a>
+      <a href="#" class="mbar-icon" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="#" class="mbar-icon" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.29 6.29 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.24 8.24 0 004.84 1.55V6.8a4.85 4.85 0 01-1.07-.11z"/></svg>
+      </a>
+      <div class="menubar-clock" id="clock">00:00:00</div>
+    </div>
+  </nav>
+
+  <!-- ══ DESKTOP ══ -->
+  <main class="desktop" id="desktop">
+
+    <!-- Folders -->
+    <div class="folder" data-section="music"  style="--fx:8%;  --fy:18%; --fc:#FFB5C8; --ft:#ff7eb3;">
+      <div class="folder-wrap">
+        <div class="folder-body"><span class="folder-inner-label">BEATS</span></div>
+        <div class="folder-tab"></div>
+      </div>
+      <p class="folder-name">MUSIC</p>
+    </div>
+
+    <div class="folder" data-section="design" style="--fx:70%; --fy:14%; --fc:#C9B8E8; --ft:#a78bfa;">
+      <div class="folder-wrap">
+        <div class="folder-body"><span class="folder-inner-label">WORK</span></div>
+        <div class="folder-tab"></div>
+      </div>
+      <p class="folder-name">DESIGN</p>
+    </div>
+
+    <div class="folder" data-section="fits"   style="--fx:6%;  --fy:62%; --fc:#B5EAD7; --ft:#34d399;">
+      <div class="folder-wrap">
+        <div class="folder-body"><span class="folder-inner-label">FITS</span></div>
+        <div class="folder-tab"></div>
+      </div>
+      <p class="folder-name">STYLE</p>
+    </div>
+
+    <div class="folder" data-section="blog"   style="--fx:22%; --fy:72%; --fc:#FFD4B2; --ft:#fb923c;">
+      <div class="folder-wrap">
+        <div class="folder-body"><span class="folder-inner-label">WORDS</span></div>
+        <div class="folder-tab"></div>
+      </div>
+      <p class="folder-name">BLOG</p>
+    </div>
+
+    <div class="folder" data-section="random" style="--fx:76%; --fy:68%; --fc:#FFF1A8; --ft:#fbbf24;">
+      <div class="folder-wrap">
+        <div class="folder-body"><span class="folder-inner-label">MISC</span></div>
+        <div class="folder-tab"></div>
+      </div>
+      <p class="folder-name">RANDOM</p>
+    </div>
+
+
+    <!-- Center avatar area -->
+    <div class="desktop-center">
+      <div class="avatar-ring"></div>
+      <div class="avatar-placeholder" id="avatarEl">
+        <span id="avatarPlaceholderText">YOUR<br>PHOTO<br>HERE</span>
+      </div>
+      <div class="desktop-name">MIKEY</div>
+      <div class="desktop-sub">Double-click a folder to explore</div>
+    </div>
+
+  </main>
+
+  <!-- ══ PANELS ══ -->
+
+  <!-- MUSIC STREAMING PANEL -->
+  <div class="panel" id="panel-music">
+    <div class="panel-close-wrap"><button class="panel-close" data-panel="music">✕ CLOSE</button></div>
+
+    <div class="player-shell">
+      <!-- Sidebar -->
+      <aside class="player-sidebar">
+        <div class="ps-section-label">Library</div>
+        <button class="ps-item active" data-view="all">
+          <span class="ps-icon">♪</span> All Tracks
+        </button>
+        <div class="ps-section-label" style="margin-top:1.2rem;">Playlists</div>
+        <div id="playlistNav"></div>
+        <div class="ps-section-label" style="margin-top:1.2rem;">Albums</div>
+        <div id="albumNav"></div>
+        <div class="ps-tools">
+          <p class="ps-section-label" style="margin-top:1.5rem;">Made with</p>
+          <div class="ps-tags" id="toolTags"></div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="player-main">
+        <div class="player-view" id="playerView">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Now Playing Bar -->
+    <div class="now-playing-bar" id="nowPlayingBar">
+      <div class="np-left">
+        <div class="np-art" id="npArt"></div>
+        <div class="np-info">
+          <span class="np-title" id="npTitle">—</span>
+          <span class="np-sub" id="npSub">Select a track</span>
+        </div>
+      </div>
+      <div class="np-center">
+        <div class="np-controls">
+          <button class="np-btn" id="npShuffle" title="Shuffle">⇌</button>
+          <button class="np-btn" id="npPrev">⏮</button>
+          <button class="np-btn np-play" id="npPlay">▶</button>
+          <button class="np-btn" id="npNext">⏭</button>
+          <button class="np-btn" id="npRepeat" title="Repeat">↺</button>
+        </div>
+        <div class="np-progress">
+          <span class="np-time" id="npCurrent">0:00</span>
+          <div class="np-bar" id="npBar"><div class="np-fill" id="npFill"></div></div>
+          <span class="np-time" id="npDuration">0:00</span>
+        </div>
+      </div>
+      <div class="np-right">
+        <span class="np-vol-icon">♪</span>
+        <input type="range" class="np-vol" id="npVol" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+    </div>
+
+    <audio id="audioEl"></audio>
+  </div>
+
+  <!-- DESIGN -->
+  <div class="panel" id="panel-design">
+    <div class="panel-close-wrap"><button class="panel-close" data-panel="design">✕ CLOSE</button></div>
+    <div class="panel-content design-panel">
+      <div class="panel-title-block">
+        <h1 class="panel-big-title">DESIGN</h1>
+        <p class="panel-meta">Visual · Brand · Digital · Print</p>
+      </div>
+      <div class="design-collage" id="designCollage">
+        <div class="dc-loading">Loading...</div>
+      </div>
+      <div class="design-tools-row">
+        <span>Photoshop</span><span>Illustrator</span><span>Figma</span><span>After Effects</span><span>Lightroom</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FITS -->
+  <div class="panel" id="panel-fits">
+    <div class="panel-close-wrap"><button class="panel-close" data-panel="fits">✕ CLOSE</button></div>
+    <div class="panel-content fits-panel">
+      <div class="panel-title-block">
+        <h1 class="panel-big-title">FITS</h1>
+        <p class="panel-meta">Style is an extension of everything else.</p>
+      </div>
+      <div class="fits-grid" id="fitsGrid">
+        <div class="dc-loading">Loading...</div>
+      </div>
+      <div class="fits-note">
+        "The way I dress is the same as how I make music — intentional but never rigid."
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG / INSPO BOARD -->
+  <div class="panel" id="panel-blog">
+    <div class="panel-close-wrap"><button class="panel-close" data-panel="blog">✕ CLOSE</button></div>
+    <div class="panel-content board-panel">
+      <div class="board-header">
+        <div>
+          <h1 class="panel-big-title">INSPO</h1>
+          <p class="panel-meta">Things I'm into · People I love · Stuff that moves me</p>
+        </div>
+        <div class="board-filters">
+          <button class="board-filter active" data-filter="all">All</button>
+          <button class="board-filter" data-filter="music">Music</button>
+          <button class="board-filter" data-filter="fashion">Fashion</button>
+          <button class="board-filter" data-filter="design">Design</button>
+          <button class="board-filter" data-filter="film">Film</button>
+          <button class="board-filter" data-filter="life">Life</button>
+        </div>
+      </div>
+
+      <div class="pin-board" id="pinBoard"><p style="color:#aaa;font-size:.85rem;padding:1rem">Loading...</p>
+    </div>
+  </div>
+
+  <!-- RANDOM -->
+  <div class="panel" id="panel-random">
+    <div class="panel-close-wrap"><button class="panel-close" data-panel="random">✕ CLOSE</button></div>
+    <div class="panel-content random-panel">
+      <div class="panel-title-block">
+        <h1 class="panel-big-title">RANDOM</h1>
+        <p class="panel-meta">Stuff I'm into right now.</p>
+      </div>
+      <div class="random-scatter">
+        <div class="rand-card" style="--rr:-3deg; --rx:0%; --ry:0%; background:#FFB5C8;">
+          <div class="rand-icon">🎮</div>
+          <h4>Gaming</h4>
+          <p>Currently playing: whatever dropped last week</p>
+        </div>
+        <div class="rand-card" style="--rr:2deg; --rx:50%; --ry:5%; background:#C9B8E8;">
+          <div class="rand-icon">📚</div>
+          <h4>Reading</h4>
+          <p>Biographies of people who did it their way</p>
+        </div>
+        <div class="rand-card" style="--rr:-2deg; --rx:0%; --ry:45%; background:#B5EAD7;">
+          <div class="rand-icon">🎬</div>
+          <h4>Film</h4>
+          <p>A24 enthusiast. Cinematography obsessed.</p>
+        </div>
+        <div class="rand-card" style="--rr:4deg; --rx:55%; --ry:48%; background:#FFF1A8;">
+          <div class="rand-icon">☕</div>
+          <h4>Coffee</h4>
+          <p>Oat milk flat white, no exceptions</p>
+        </div>
+        <div class="rand-card" style="--rr:-1deg; --rx:25%; --ry:20%; background:#FFD4B2;">
+          <div class="rand-icon">🛹</div>
+          <h4>Skating</h4>
+          <p>Bad at it, love it anyway</p>
+        </div>
+        <div class="rand-card" style="--rr:3deg; --rx:30%; --ry:60%; background:#B5D8F7;">
+          <div class="rand-icon">🌿</div>
+          <h4>Nature</h4>
+          <p>Forests, rivers, anything offline</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
